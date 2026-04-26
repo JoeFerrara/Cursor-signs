@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Street Sign Studio</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero" id="top">
+        <section class="hero-copy">
+          <p class="eyebrow">United States road sign learning tool</p>
+          <h1>Recognize street signs, understand the rule, and see what happens next.</h1>
+          <p>
+            Study U.S. signs with visual memory clues, driver and pedestrian expectations, and
+            animated scenes that compare safe choices with risky ones.
+          </p>
+          <div class="hero-actions">
+            <a class="btn" href="#learn">Start learning</a>
+            <a class="btn secondary" href="#simulator">Try the simulator</a>
+          </div>
+        </section>
+
+        <section class="hero-card" aria-label="Illustrated street scene">
+          <div class="floating-sign">
+            <div class="sign-icon large shape-triangle"><span class="symbol">YIELD</span></div>
+            <div class="sign-post"></div>
+          </div>
+          <div class="driver-car">
+            <span class="car-top"></span>
+            <span class="car-body"></span>
+            <span class="wheel front"></span>
+            <span class="wheel back"></span>
+          </div>
+          <div class="hero-road-line"></div>
+          <div class="hero-note">
+            <strong>Learn by seeing consequences.</strong>
+            <p>Run each scene safely, then test the risky version with randomized near misses, crashes, or police stops.</p>
+          </div>
+        </section>
+      </header>
+
+      <main>
+        <section class="stats" aria-label="Tool coverage highlights">
+          <article class="stat">
+            <strong id="signCount">0</strong>
+            <span>U.S. signs covered</span>
+          </article>
+          <article class="stat">
+            <strong>6</strong>
+            <span>sign categories</span>
+          </article>
+          <article class="stat">
+            <strong>2</strong>
+            <span>safe vs risky modes</span>
+          </article>
+          <article class="stat">
+            <strong>Quiz</strong>
+            <span>recognition practice</span>
+          </article>
+        </section>
+
+        <section class="main-grid" id="learn">
+          <aside class="panel sidebar">
+            <p class="eyebrow">Learn the signs</p>
+            <h2>Pick a sign</h2>
+            <input class="search-box" id="searchInput" type="search" placeholder="Search yield, school, speed..." />
+            <div class="category-tabs" id="filterBar" aria-label="Sign category filters"></div>
+            <div class="sign-list" id="signGrid" aria-label="Street sign list"></div>
+          </aside>
+
+          <div class="content-stack">
+            <article class="panel" id="lessonPanel" aria-live="polite"></article>
+
+            <section class="panel" id="simulator">
+              <p class="eyebrow">Simulate the choice</p>
+              <h2 id="simulatorTitle">Simulator</h2>
+              <div class="simulator-grid">
+                <div class="scene" id="simScene" aria-label="Animated traffic simulator"></div>
+                <aside class="sim-panel">
+                  <span class="outcome-badge safe" id="outcomeBadge">Safe outcome</span>
+                  <p id="simulatorDescription"></p>
+                  <div class="sim-meter" aria-hidden="true"><span></span></div>
+                  <div class="scenario-box">
+                    <strong>Try both modes</strong>
+                    <p>Unsafe runs randomly become a near miss, crash, or enforcement stop.</p>
+                  </div>
+                  <div class="sim-actions">
+                    <button class="btn" id="runCorrect" type="button">Follow the sign</button>
+                    <button class="btn danger" id="runIncorrect" type="button">Ignore the sign</button>
+                  </div>
+                </aside>
+              </div>
+            </section>
+
+            <section class="panel" id="quiz">
+              <p class="eyebrow">Practice recall</p>
+              <h2>Quick recognition check</h2>
+              <div class="quiz-card">
+                <div class="quiz-question" id="quizQuestion"></div>
+                <div class="quiz-options" id="quizOptions"></div>
+                <p class="quiz-feedback" id="quizFeedback"></p>
+                <div class="quiz-actions">
+                  <button class="btn secondary" id="nextQuestion" type="button">Next question</button>
+                  <span id="quizScore">Score: 0/0</span>
+                </div>
+              </div>
+            </section>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        Educational prototype. Always follow current local traffic laws, official driver manuals,
+        and posted instructions from law enforcement or crossing guards.
+      </footer>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
